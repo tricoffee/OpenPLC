@@ -2153,9 +2153,9 @@ modbus_t *modbus_mm_open(const char *device,
     }
     if (modbus_connect(ctx) == -1)
     {
-        int _errno = errno;
+        int saved_errno = errno;
         modbus_mm_close(ctx);
-        errno = _errno;
+        errno = saved_errno;
         return NULL;
     }
     return ctx;
